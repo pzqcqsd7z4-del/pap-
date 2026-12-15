@@ -236,12 +236,14 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
 - Catálogo de material com pesquisa (nome, código, código de barras).
 - Nova requisição gravada no MySQL (material, quantidade, local,
   datas de recolha e devolução, finalidade, observações).
-- Consulta das requisições ativas e do histórico.
+- Consulta das requisições ativas e do histórico (com motivo de recusa).
+- Área do administrador: painel, requisições (analisar, aprovar,
+  recusar, preparar, entregar, registar devolução), equipamentos
+  (criar, editar, desativar, entradas e abates), utilizadores
+  (criar, desativar, redefinir palavra-passe) e movimentos de stock.
 - Identidade visual verde e branca do Figma.
 
 Ainda não existe:
-- Área do administrador (aprovar, entregar, devolver, gerir
-  equipamentos e utilizadores). As regras já existem na base de dados.
 - Scanner USB e carrinho com vários equipamentos.
 
 12. MÉTODO DE DESENVOLVIMENTO
@@ -261,21 +263,21 @@ ETAPA 4 (concluída):
 Criar a base de dados MySQL (scripts SQL das tabelas de utilizadores,
 equipamentos, requisições e movimentos de stock).
 
-ETAPA 5 (concluída):
+ETAPA 5 (feita; falta testar a janela no Windows):
 Criar a camada de acesso a dados em C# e substituir os dados de
 demonstração por dados reais.
 
-ETAPA 6 (em curso; o login já está feito):
+ETAPA 6 (feita; falta testar a janela no Windows):
 Implementar autenticação e permissões (professor e administrador).
 
 ETAPA 7:
 Implementar o scanner USB e o carrinho.
 
-ETAPA 8:
+ETAPA 8 (feita; falta testar a janela no Windows):
 Implementar o ciclo das requisições (aprovação, entrega, devolução)
 e as regras de stock.
 
-ETAPA 9:
+ETAPA 9 (feita; falta testar a janela no Windows):
 Implementar a gestão de equipamentos, utilizadores e o histórico.
 
 ETAPA 10:
