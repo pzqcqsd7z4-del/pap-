@@ -214,38 +214,35 @@ Estrutura prevista do repositório PAP-Gestao-Material-Escolar:
 SRGMEE.sln
 SRGMEE.Desktop/
     Aplicação WPF (ecrãs e navegação)
-SRGMEE.Core/
-    Modelos e regras de negócio (requisições, stock, permissões)
 SRGMEE.Data/
-    Acesso à base de dados MySQL
+    Acesso à base de dados MySQL (login, catálogo, requisições)
+SRGMEE.Data.Testes/
+    Testes automáticos contra um MySQL real
 database/
-    Scripts SQL (criação das tabelas e dados de exemplo)
-docs/
-    Documentação do projeto
+    Scripts SQL (tabelas, procedimentos com as regras de stock,
+    dados de exemplo, utilizador da aplicação) e testes
 
-Hoje só existe o SRGMEE.Desktop. As restantes pastas serão criadas
-nas etapas seguintes.
+As regras de stock e de estados das requisições ficam nos
+procedimentos da base de dados, por isso não foi preciso um
+projeto SRGMEE.Core separado.
 
 11. ESTADO ATUAL
 
 Já existe (repositório PAP-Gestao-Material-Escolar):
-- Ecrã de início de sessão (ainda sem validação).
-- Painel principal com indicadores, catálogo e pedidos recentes.
-- Catálogo de material com pesquisa.
-- Formulário de nova requisição.
-- Consulta das requisições e histórico.
-- Identidade visual verde e branca do Figma.
 - Base de dados MySQL (pasta database/): tabelas, regras de stock,
-  dados de exemplo e testes. Ainda não está ligada à aplicação.
+  dados de exemplo e testes.
+- Início de sessão validado na base de dados (hash BCrypt).
+- Painel principal com indicadores calculados a partir dos dados.
+- Catálogo de material com pesquisa (nome, código, código de barras).
+- Nova requisição gravada no MySQL (material, quantidade, local,
+  datas de recolha e devolução, finalidade, observações).
+- Consulta das requisições ativas e do histórico.
+- Identidade visual verde e branca do Figma.
 
 Ainda não existe:
-- Ligação da aplicação à base de dados MySQL.
-- Autenticação real e permissões.
-- Scanner USB e carrinho.
-- Gravação das requisições e regras de stock.
-
-Os dados mostrados hoje são de demonstração e estão escritos
-diretamente no código.
+- Área do administrador (aprovar, entregar, devolver, gerir
+  equipamentos e utilizadores). As regras já existem na base de dados.
+- Scanner USB e carrinho com vários equipamentos.
 
 12. MÉTODO DE DESENVOLVIMENTO
 
@@ -264,11 +261,11 @@ ETAPA 4 (concluída):
 Criar a base de dados MySQL (scripts SQL das tabelas de utilizadores,
 equipamentos, requisições e movimentos de stock).
 
-ETAPA 5:
+ETAPA 5 (concluída):
 Criar a camada de acesso a dados em C# e substituir os dados de
 demonstração por dados reais.
 
-ETAPA 6:
+ETAPA 6 (em curso; o login já está feito):
 Implementar autenticação e permissões (professor e administrador).
 
 ETAPA 7:
