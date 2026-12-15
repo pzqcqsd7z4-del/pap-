@@ -235,9 +235,11 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
 - Formulário de nova requisição.
 - Consulta das requisições e histórico.
 - Identidade visual verde e branca do Figma.
+- Base de dados MySQL (pasta database/): tabelas, regras de stock,
+  dados de exemplo e testes. Ainda não está ligada à aplicação.
 
 Ainda não existe:
-- Base de dados MySQL.
+- Ligação da aplicação à base de dados MySQL.
 - Autenticação real e permissões.
 - Scanner USB e carrinho.
 - Gravação das requisições e regras de stock.
@@ -258,7 +260,7 @@ Guardar cópias de segurança e preparar os repositórios GitHub.
 ETAPA 3 (concluída):
 Criar a primeira versão da interface WPF com dados de demonstração.
 
-ETAPA 4:
+ETAPA 4 (concluída):
 Criar a base de dados MySQL (scripts SQL das tabelas de utilizadores,
 equipamentos, requisições e movimentos de stock).
 
