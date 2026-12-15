@@ -255,12 +255,16 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
   gera e instala o instalador, corre os 41 testes com MySQL, abre a
   aplicação e percorre as janelas do professor (catálogo, leitor de
   códigos de barras, carrinho, envio do pedido, histórico) e do
-  administrador (aprovar, equipamentos, utilizadores, movimentos),
-  e desinstala. Passou em 15/12/2026.
+  administrador (aprovar, entregar, registar devolução, equipamentos,
+  utilizadores, movimentos), confirma que o professor vê o pedido
+  como «Devolvida», e desinstala. Passou em 15/12/2026.
+- Plano de testes manuais da ETAPA 10 (docs/plano-de-testes-etapa-10.md
+  no repositório da aplicação), com questionário, ficha de erro e
+  etiquetas de códigos de barras para imprimir.
 
 Falta (ETAPA 10):
-- Testar no PC da escola com pessoas: leitor USB verdadeiro,
-  aspeto das janelas, entrega e devolução feitas à mão.
+- Fazer os testes do plano no PC da escola com pessoas (leitor USB
+  verdadeiro, aspeto das janelas, facilidade de uso).
 - Corrigir o que esses testes mostrarem.
 
 12. MÉTODO DE DESENVOLVIMENTO
@@ -297,7 +301,7 @@ e as regras de stock.
 ETAPA 9 (feita; testada automaticamente no Windows):
 Implementar a gestão de equipamentos, utilizadores e o histórico.
 
-ETAPA 10:
+ETAPA 10 (em curso: plano de testes pronto, falta fazê-los com pessoas):
 Testar as funcionalidades e corrigir erros.
 
 ETAPA 11 (feita; testada automaticamente no Windows):
