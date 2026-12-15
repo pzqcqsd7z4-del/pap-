@@ -1,12 +1,23 @@
-PROJETO: APLICAÇÃO DE GESTÃO DE MATERIAL ESCOLAR
+PROJETO PAP: SRGMEE
+SISTEMA DE REQUISIÇÃO E GESTÃO DE MATERIAL ELETRÓNICO ESCOLAR
+
+0. REPOSITÓRIOS DO PROJETO
+
+O projeto está dividido em dois repositórios:
+
+- pap- (este repositório)
+  Documentação do projeto e cópia de segurança do design original
+  do Figma Make (ficheiro "Workout tracker design.zip").
+
+- PAP-Gestao-Material-Escolar
+  Código da aplicação desktop SRGMEE, em C# com WPF (.NET 8).
+  https://github.com/pzqcqsd7z4-del/PAP-Gestao-Material-Escolar
 
 1. OBJETIVO
 
-Desenvolver uma aplicação moderna para gerir produtos, material escolar,
-requisições, stock e utilizadores.
-
-A aplicação deverá funcionar em computadores e telemóveis, partilhando
-o mesmo backend e a mesma base de dados.
+Desenvolver uma aplicação desktop para Windows que permita gerir o
+material eletrónico da escola (portáteis, tablets, projetores, áudio,
+etc.), o stock e as requisições feitas pelos professores.
 
 2. DESIGN ORIGINAL
 
@@ -15,129 +26,127 @@ O design inicial foi criado no Figma Make.
 Link do projeto:
 https://www.figma.com/make/rCcMF0OJT43QI1Wh6TAWe4/Workout-tracker-design?t=hMGVIRjz6szoaDJC-20&fullscreen=1
 
+O código exportado do Figma Make (React) está guardado neste
+repositório em "Workout tracker design.zip" como cópia de segurança
+e referência visual. Não é o código da aplicação final.
+
+A aplicação WPF já reproduz a identidade visual verde e branca
+deste design.
+
 IMPORTANTE:
 - Preservar o design existente.
-- Não começar do zero sem necessidade.
 - Não eliminar páginas ou funcionalidades existentes.
 - Corrigir os erros visuais e funcionais gradualmente.
 - Reutilizar os componentes existentes sempre que possível.
-- Manter uma cópia de segurança do projeto original.
-- Não substituir o design original por uma interface completamente
-  diferente.
-
-O design deverá ser analisado antes de começar a implementação.
+- Não substituir o design por uma interface completamente diferente.
 
 3. TECNOLOGIAS ESCOLHIDAS
 
-FRONTEND:
-- React para desenvolver a interface web.
-- CSS para o design, animações e responsividade.
-
-APLICAÇÃO PARA COMPUTADOR:
-- Electron para criar uma aplicação instalável que reutilize a interface
-  React.
-
-APLICAÇÃO PARA TELEMÓVEL:
-- React Native para desenvolver a aplicação móvel para Android e iOS.
-
-BACKEND:
-- Java como linguagem de programação.
-- Spring Boot para desenvolver a API e a lógica do servidor.
+APLICAÇÃO:
+- C# como linguagem de programação.
+- WPF (.NET 8) para a interface desktop em Windows.
+- Visual Studio 2022 como ambiente de desenvolvimento.
 
 BASE DE DADOS:
-- PostgreSQL para guardar os dados.
-
-COMUNICAÇÃO:
-- API REST para comunicar entre as aplicações e o backend.
+- MySQL para guardar os dados.
+- Ligação a partir de C# com a biblioteca MySqlConnector
+  (ou Entity Framework Core com o fornecedor Pomelo para MySQL).
 
 CONTROLO DE VERSÕES:
 - Git e GitHub para guardar o código e recuperar versões anteriores.
 
-Não utilizar Dart ou Flutter nesta arquitetura, porque a escolha atual
-é utilizar React, React Native e Java.
+Decisão tomada: a arquitetura anterior (React, Electron,
+React Native, Java/Spring Boot e PostgreSQL) foi abandonada.
+O projeto segue com C# WPF e MySQL. Não existe versão para
+telemóvel nesta fase.
 
 4. SISTEMA DE SCANNER FÍSICO
 
 A aplicação deverá permitir utilizar um leitor de códigos de barras USB,
 semelhante aos utilizados nas caixas dos supermercados.
 
-O leitor será ligado ao computador e utilizado para identificar produtos.
+O leitor será ligado ao computador e utilizado para identificar
+equipamentos.
 
 Preferência:
 - Leitor USB com funcionamento HID, semelhante a um teclado.
-- O scanner envia o código de barras para a aplicação.
+- O scanner envia o código de barras para a aplicação como se fosse
+  escrito no teclado.
 - O sistema deverá suportar o envio do código seguido de Enter,
   quando essa for a configuração do leitor.
+
+Na aplicação WPF, a leitura será feita num campo de texto com foco
+na área de requisição: quando chega o Enter, a aplicação procura
+o código na base de dados.
 
 FUNCIONAMENTO:
 1. O utilizador abre a área de requisição.
 2. O scanner fica preparado para receber códigos.
-3. O utilizador lê o código de barras de um produto.
-4. A aplicação envia o código para o backend.
-5. O backend procura o produto na base de dados.
-6. Se o produto existir e houver disponibilidade, é adicionado ao carrinho.
-7. Se o produto já estiver no carrinho, aumenta-se a quantidade.
-8. A interface apresenta uma confirmação visual.
-9. O scanner fica preparado para ler o próximo produto.
+3. O utilizador lê o código de barras de um equipamento.
+4. A aplicação procura o equipamento na base de dados MySQL.
+5. Se o equipamento existir e houver disponibilidade, é adicionado
+   ao carrinho.
+6. Se o equipamento já estiver no carrinho, aumenta-se a quantidade.
+7. A interface apresenta uma confirmação visual.
+8. O scanner fica preparado para ler o próximo código.
 
-Se o produto não existir, apresentar uma mensagem de erro.
+Se o equipamento não existir, apresentar uma mensagem de erro.
 
 Se não houver stock suficiente, impedir a adição de uma quantidade
-superior à permitida.
-
-O scanner não deve depender da câmara do telemóvel, pois o método
-principal de leitura será um leitor físico USB.
+superior à disponível.
 
 5. CARRINHO
 
-Criar um carrinho semelhante ao de uma loja, mas adaptado à requisição
-de material escolar.
+Criar um carrinho semelhante ao de uma loja, mas adaptado à
+requisição de material eletrónico.
 
 O carrinho deverá apresentar:
-- Nome do produto.
+- Nome do equipamento.
 - Imagem.
 - Código de barras.
 - Quantidade.
 - Disponibilidade.
 - Opção para alterar quantidades.
-- Opção para remover produtos.
+- Opção para remover equipamentos.
 - Número total de unidades.
 
 Deverá existir um botão para confirmar a requisição.
 
-Não assumir que os produtos são vendidos.
+Não assumir que o material é vendido.
 Não exigir pagamentos.
-Não apresentar preços como informação obrigatória.
+Não apresentar preços.
 
-6. GESTÃO DE PRODUTOS
+6. GESTÃO DE EQUIPAMENTOS
 
-Cada produto deverá possuir:
-- Identificador interno.
+Cada equipamento deverá possuir:
+- Identificador interno (ex.: EQ-001).
 - Nome.
 - Descrição.
-- Categoria.
-- Código de barras, quando aplicável.
+- Categoria (Portáteis, Tablets, Projetores, Áudio, ...).
+- Código de barras.
 - Quantidade existente.
 - Quantidade disponível.
 - Quantidade reservada.
-- Estado do produto.
+- Estado (ativo ou desativado).
 
 Deverá ser possível:
-- Criar produtos.
-- Editar produtos.
-- Consultar produtos.
-- Desativar produtos.
+- Criar equipamentos.
+- Editar equipamentos.
+- Consultar equipamentos.
+- Desativar equipamentos.
 - Pesquisar por nome ou código de barras.
 - Consultar o histórico de stock.
 
 7. GESTÃO DE REQUISIÇÕES
 
 Cada requisição deverá possuir:
-- Número identificador.
-- Utilizador responsável.
-- Produtos requisitados.
+- Número identificador (ex.: REQ-2026-0142).
+- Professor responsável.
+- Equipamentos requisitados.
 - Quantidades.
+- Finalidade e observações.
 - Data de criação.
+- Data prevista de devolução.
 - Estado atual.
 
 Estados possíveis:
@@ -146,116 +155,139 @@ Estados possíveis:
 - Aprovada.
 - Em preparação.
 - Disponível para levantamento.
-- Entregue.
+- Entregue (em utilização).
+- Devolvida.
 - Recusada.
 
 A aplicação deverá permitir consultar o histórico das requisições.
 
-O stock deve ser atualizado de acordo com as regras definidas para
-aprovação, reserva, entrega e devolução do material.
+Regras de stock:
+- Ao aprovar, as quantidades passam de disponíveis a reservadas.
+- Ao entregar, as quantidades reservadas saem do stock disponível.
+- Ao devolver, as quantidades voltam a ficar disponíveis.
+- Ao recusar, as quantidades reservadas são libertadas.
+- Cada alteração fica registada no histórico de movimentos.
 
-As operações devem ser realizadas no backend, evitando inconsistências
-quando vários utilizadores tentam requisitar os mesmos produtos.
+As alterações de stock devem ser feitas dentro de transações MySQL,
+para evitar inconsistências quando vários professores tentam
+requisitar o mesmo equipamento ao mesmo tempo.
 
 8. UTILIZADORES E PERMISSÕES
 
-ALUNO:
-- Consultar produtos.
-- Adicionar produtos ao carrinho.
-- Submeter requisições.
-- Consultar os próprios pedidos.
+Só professores e administradores têm acesso à aplicação.
+Os alunos não utilizam a aplicação.
 
-PROFESSOR OU RESPONSÁVEL:
-- Consultar requisições.
-- Aprovar ou recusar pedidos, quando autorizado.
-- Consultar a disponibilidade.
+PROFESSOR:
+- Consultar o catálogo e a disponibilidade.
+- Usar o scanner e o carrinho.
+- Submeter requisições.
+- Consultar os próprios pedidos e o seu histórico.
 
 ADMINISTRADOR:
-- Gerir produtos.
+- Aprovar ou recusar requisições.
+- Registar entregas e devoluções.
+- Gerir equipamentos.
 - Gerir utilizadores.
 - Gerir stock.
-- Consultar requisições.
+- Consultar todas as requisições.
 - Consultar o histórico de operações.
-
-As permissões devem ser verificadas no backend.
 
 9. SEGURANÇA
 
-- Implementar autenticação.
+- Implementar autenticação com email institucional e palavra-passe.
+- Guardar as palavras-passe apenas como hash (ex.: BCrypt),
+  nunca em texto simples.
 - Proteger as funcionalidades administrativas.
 - Validar os dados recebidos.
-- Não guardar palavras-passe em texto simples.
-- Não expor credenciais da base de dados no frontend.
-- Proteger as operações de alteração do stock.
-- Garantir que os utilizadores só acedem aos dados autorizados.
+- Não escrever a palavra-passe da base de dados no código-fonte
+  nem a enviar para o GitHub (usar um ficheiro de configuração
+  local que esteja no .gitignore).
+- Usar um utilizador MySQL com apenas as permissões necessárias.
+- Usar consultas parametrizadas (nunca juntar texto do utilizador
+  diretamente no SQL).
+- Garantir que cada utilizador só acede aos dados autorizados.
 
 10. ESTRUTURA DO PROJETO
 
-Organizar o projeto de forma semelhante a:
+Estrutura prevista do repositório PAP-Gestao-Material-Escolar:
 
-WorkoutTracker/
-    frontend/
-        React
-    mobile/
-        React Native
-    desktop/
-        Electron
-    backend/
-        Java + Spring Boot
-    database/
-        scripts SQL e documentação
-    docs/
-        documentação do projeto
+SRGMEE.sln
+SRGMEE.Desktop/
+    Aplicação WPF (ecrãs e navegação)
+SRGMEE.Core/
+    Modelos e regras de negócio (requisições, stock, permissões)
+SRGMEE.Data/
+    Acesso à base de dados MySQL
+database/
+    Scripts SQL (criação das tabelas e dados de exemplo)
+docs/
+    Documentação do projeto
 
-A estrutura definitiva poderá ser ajustada depois de analisar o código
-já existente.
+Hoje só existe o SRGMEE.Desktop. As restantes pastas serão criadas
+nas etapas seguintes.
 
-11. MÉTODO DE DESENVOLVIMENTO
+11. ESTADO ATUAL
+
+Já existe (repositório PAP-Gestao-Material-Escolar):
+- Ecrã de início de sessão (ainda sem validação).
+- Painel principal com indicadores, catálogo e pedidos recentes.
+- Catálogo de material com pesquisa.
+- Formulário de nova requisição.
+- Consulta das requisições e histórico.
+- Identidade visual verde e branca do Figma.
+
+Ainda não existe:
+- Base de dados MySQL.
+- Autenticação real e permissões.
+- Scanner USB e carrinho.
+- Gravação das requisições e regras de stock.
+
+Os dados mostrados hoje são de demonstração e estão escritos
+diretamente no código.
+
+12. MÉTODO DE DESENVOLVIMENTO
 
 Desenvolver o projeto por etapas.
 
-ETAPA 1:
+ETAPA 1 (concluída):
 Analisar e preservar o design do Figma.
 
-ETAPA 2:
-Guardar cópias de segurança e preparar o repositório GitHub.
+ETAPA 2 (concluída):
+Guardar cópias de segurança e preparar os repositórios GitHub.
 
-ETAPA 3:
-Analisar o código gerado pelo Figma Make, se existir.
+ETAPA 3 (concluída):
+Criar a primeira versão da interface WPF com dados de demonstração.
 
 ETAPA 4:
-Corrigir os erros visuais e funcionais.
+Criar a base de dados MySQL (scripts SQL das tabelas de utilizadores,
+equipamentos, requisições e movimentos de stock).
 
 ETAPA 5:
-Desenvolver a interface React.
+Criar a camada de acesso a dados em C# e substituir os dados de
+demonstração por dados reais.
 
 ETAPA 6:
-Implementar o scanner USB e o carrinho.
+Implementar autenticação e permissões (professor e administrador).
 
 ETAPA 7:
-Desenvolver o backend Java com Spring Boot.
+Implementar o scanner USB e o carrinho.
 
 ETAPA 8:
-Criar a base de dados PostgreSQL.
+Implementar o ciclo das requisições (aprovação, entrega, devolução)
+e as regras de stock.
 
 ETAPA 9:
-Ligar o frontend à API REST.
+Implementar a gestão de equipamentos, utilizadores e o histórico.
 
 ETAPA 10:
-Implementar autenticação, permissões e gestão de stock.
-
-ETAPA 11:
 Testar as funcionalidades e corrigir erros.
 
-ETAPA 12:
-Desenvolver a versão para computador com Electron.
-
-ETAPA 13:
-Desenvolver a versão móvel com React Native.
+ETAPA 11:
+Criar o instalador da aplicação para Windows.
 
 Não tentar implementar todas as funcionalidades ao mesmo tempo.
 
-12. REGRAS IMPORTANTES PARA CONTINUAR O PROJETO
+13. REGRAS IMPORTANTES PARA CONTINUAR O PROJETO
 
 Antes de cada alteração:
 - Analisar os ficheiros existentes.
@@ -270,10 +302,13 @@ Nunca afirmar que uma funcionalidade está concluída sem a testar.
 Se alguma informação estiver em falta, perguntar antes de assumir
 decisões importantes.
 
-PRÓXIMO PASSO:
+14. QUESTÕES EM ABERTO
 
-Quando o desenvolvimento começar, verificar primeiro o estado do design
-e do código guardado.
-
-Não criar uma aplicação nova antes de verificar se é possível aproveitar
-o trabalho existente.
+- Ligação à base de dados: nesta fase a aplicação WPF liga-se
+  diretamente ao MySQL. Isto obriga a guardar credenciais da base
+  de dados em cada computador. Se for preciso mais segurança,
+  pode ser criada mais tarde uma API em ASP.NET Core entre a
+  aplicação e a base de dados.
+- Onde fica alojado o servidor MySQL (computador da escola,
+  servidor da escola ou serviço na nuvem).
+- Modelo concreto do leitor de códigos de barras USB.
