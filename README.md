@@ -221,6 +221,11 @@ SRGMEE.Data.Testes/
 database/
     Scripts SQL (tabelas, procedimentos com as regras de stock,
     dados de exemplo, utilizador da aplicação) e testes
+instalador/
+    publicar.ps1, SRGMEE.iss (Inno Setup) e teste automático
+    das janelas
+.github/workflows/
+    Teste automático num Windows (GitHub Actions)
 
 As regras de stock e de estados das requisições ficam nos
 procedimentos da base de dados, por isso não foi preciso um
@@ -243,10 +248,20 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
   (criar, editar, desativar, entradas e abates), utilizadores
   (criar, desativar, redefinir palavra-passe) e movimentos de stock.
 - Identidade visual verde e branca do Figma.
+- Instalador para Windows (SRGMEE-Setup-1.0.0.exe, com o .NET
+  incluído) que pede os dados do MySQL e grava a ligação em
+  C:\ProgramData\SRGMEE.
+- Teste automático num Windows real (GitHub Actions), a cada envio:
+  gera e instala o instalador, corre os 41 testes com MySQL, abre a
+  aplicação e percorre as janelas do professor (catálogo, leitor de
+  códigos de barras, carrinho, envio do pedido, histórico) e do
+  administrador (aprovar, equipamentos, utilizadores, movimentos),
+  e desinstala. Passou em 15/12/2026.
 
-Falta:
-- Testar todas as janelas no Windows (ETAPA 10).
-- Instalador para Windows (ETAPA 11).
+Falta (ETAPA 10):
+- Testar no PC da escola com pessoas: leitor USB verdadeiro,
+  aspeto das janelas, entrega e devolução feitas à mão.
+- Corrigir o que esses testes mostrarem.
 
 12. MÉTODO DE DESENVOLVIMENTO
 
@@ -265,27 +280,27 @@ ETAPA 4 (concluída):
 Criar a base de dados MySQL (scripts SQL das tabelas de utilizadores,
 equipamentos, requisições e movimentos de stock).
 
-ETAPA 5 (feita; falta testar a janela no Windows):
+ETAPA 5 (feita; testada automaticamente no Windows):
 Criar a camada de acesso a dados em C# e substituir os dados de
 demonstração por dados reais.
 
-ETAPA 6 (feita; falta testar a janela no Windows):
+ETAPA 6 (feita; testada automaticamente no Windows):
 Implementar autenticação e permissões (professor e administrador).
 
-ETAPA 7 (feita; falta testar a janela no Windows):
+ETAPA 7 (feita; testada automaticamente no Windows):
 Implementar o scanner USB e o carrinho.
 
-ETAPA 8 (feita; falta testar a janela no Windows):
+ETAPA 8 (feita; testada automaticamente no Windows):
 Implementar o ciclo das requisições (aprovação, entrega, devolução)
 e as regras de stock.
 
-ETAPA 9 (feita; falta testar a janela no Windows):
+ETAPA 9 (feita; testada automaticamente no Windows):
 Implementar a gestão de equipamentos, utilizadores e o histórico.
 
 ETAPA 10:
 Testar as funcionalidades e corrigir erros.
 
-ETAPA 11:
+ETAPA 11 (feita; testada automaticamente no Windows):
 Criar o instalador da aplicação para Windows.
 
 Não tentar implementar todas as funcionalidades ao mesmo tempo.
