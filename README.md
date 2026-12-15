@@ -234,8 +234,9 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
 - Início de sessão validado na base de dados (hash BCrypt).
 - Painel principal com indicadores calculados a partir dos dados.
 - Catálogo de material com pesquisa (nome, código, código de barras).
-- Nova requisição gravada no MySQL (material, quantidade, local,
-  datas de recolha e devolução, finalidade, observações).
+- Nova requisição com leitor de códigos de barras USB e carrinho
+  (vários equipamentos, quantidades limitadas ao disponível),
+  gravada no MySQL com local, datas, finalidade e observações.
 - Consulta das requisições ativas e do histórico (com motivo de recusa).
 - Área do administrador: painel, requisições (analisar, aprovar,
   recusar, preparar, entregar, registar devolução), equipamentos
@@ -243,8 +244,9 @@ Já existe (repositório PAP-Gestao-Material-Escolar):
   (criar, desativar, redefinir palavra-passe) e movimentos de stock.
 - Identidade visual verde e branca do Figma.
 
-Ainda não existe:
-- Scanner USB e carrinho com vários equipamentos.
+Falta:
+- Testar todas as janelas no Windows (ETAPA 10).
+- Instalador para Windows (ETAPA 11).
 
 12. MÉTODO DE DESENVOLVIMENTO
 
@@ -270,7 +272,7 @@ demonstração por dados reais.
 ETAPA 6 (feita; falta testar a janela no Windows):
 Implementar autenticação e permissões (professor e administrador).
 
-ETAPA 7:
+ETAPA 7 (feita; falta testar a janela no Windows):
 Implementar o scanner USB e o carrinho.
 
 ETAPA 8 (feita; falta testar a janela no Windows):
